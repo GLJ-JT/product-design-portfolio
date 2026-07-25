@@ -1,0 +1,17 @@
+{
+  "name": "design-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "check": "python3 scripts/repository_check.py",
+    "preview": "python3 -m http.server 4273 --bind 127.0.0.1",
+    "test": "npm run test:unit && npm run check && npm run test:browser",
+    "test:browser": "playwright test",
+    "test:unit": "python3 -m unittest tests.test_repository_check",
+    "test:ui": "playwright test --ui",
+    "test:update-snapshots": "playwright test --update-snapshots"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.60.0"
+  }
+}

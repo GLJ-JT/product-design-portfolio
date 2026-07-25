@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <title>Depology Design System Case Study | Joe Tao</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    const savedTheme = localStorage.getItem("joe-portfolio-theme");
+    document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark";
+    document.documentElement.classList.add("is-page-transitioning");
+  </script>
+  <link rel="stylesheet" href="shared/site-nav.css">
+  <link rel="stylesheet" href="shared/page-transition.css">
+  <script src="shared/site-nav.js" defer></script>
+  <script src="shared/page-transition.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #faf9f5;
+      --text: #252525;
+      --muted: #67645f;
+      --line: #ded9ce;
+      --accent: #245c44;
+      --paper: #ffffff;
+      --nav-ink: var(--text);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #10100e;
+      --text: #f5f0e7;
+      --muted: #b7afa3;
+      --line: #39362f;
+      --accent: #9fd8ba;
+      --paper: #181714;
+      --nav-ink: var(--text);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 18px;
+      line-height: 1.72;
+    }
+
+    main {
+      width: min(100%, 980px);
+      margin: 0 auto;
+      padding: 48px 20px 80px;
+    }
+
+    article {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Outfit", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      margin: 18px 0 22px;
+      font-size: clamp(42px, 7vw, 76px);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      margin: 58px 0 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      font-size: clamp(25px, 3vw, 34px);
+      font-weight: 500;
+      letter-spacing: -0.005em;
+    }
+
+    h3 {
+      margin: 34px 0 12px;
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    p {
+      margin: 0 0 18px;
+    }
+
+    article > p:first-child,
+    article > p:nth-child(2) {
+      font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    ul {
+      margin: 12px 0 28px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    figure {
+      width: min(100vw - 40px, 980px);
+      margin: 42px 50% 52px;
+      transform: translateX(-50%);
+    }
+
+    .figure-scroll {
+      max-height: 760px;
+      overflow: auto;
+      border: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--paper);
+      object-fit: contain;
+    }
+
+    .figure-scroll img {
+      border: 0;
+    }
+
+    .full-bleed-frame {
+      width: 100vw;
+      margin: 58px 50% 66px;
+      transform: translateX(-50%);
+    }
+
+    .depology-frame-scroll {
+      max-height: min(82vh, 920px);
+      overflow-y: auto;
+      border: 1px solid #4a4a4a;
+      border-left: 0;
+      border-right: 0;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.035) 30%, rgba(0, 0, 0, 0) 58%, rgba(255, 255, 255, 0.03) 100%),
+        linear-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.13) 1px, transparent 1px),
+        #080808;
+      background-size: auto, 32px 32px, 32px 32px, auto;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.26);
+    }
+
+    .depology-frame-stage {
+      position: relative;
+      width: min(1280px, calc(100vw - 32px));
+      margin: 42px auto;
+    }
+
+    .depology-frame-stage img {
+      width: min(980px, 100%);
+      margin: 0 auto;
+      border: 0;
+      border-radius: 0;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.24);
+    }
+
+    .depology-annotation {
+      position: absolute;
+      z-index: 2;
+      width: min(190px, calc((100% - min(980px, 100%)) / 2 - 24px));
+      margin: 0;
+      color: #fffdf6;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: clamp(13px, 1.15vw, 16px);
+      font-weight: 650;
+      line-height: 1.18;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.68);
+      transform: rotate(var(--rotate, -2deg));
+    }
+
+    .depology-annotation.side-left {
+      left: 0;
+      text-align: right;
+    }
+
+    .depology-annotation.side-right {
+      right: 0;
+      text-align: left;
+    }
+
+    figcaption {
+      max-width: 760px;
+      margin-top: 10px;
+      margin-left: auto;
+      margin-right: auto;
+      color: var(--muted);
+      font-family: "Outfit", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    strong {
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        font-size: 17px;
+      }
+
+      main {
+        padding: 30px 16px 56px;
+      }
+
+      h2 {
+        margin-top: 42px;
+      }
+
+      figure {
+        width: 100%;
+        margin: 32px 0 40px;
+        transform: none;
+      }
+
+      .figure-scroll {
+        max-height: 520px;
+      }
+
+      .full-bleed-frame {
+        width: 100vw;
+        margin: 38px 50% 46px;
+        transform: translateX(-50%);
+      }
+    }
+
+    @media (max-width: 1240px) {
+      .depology-annotation {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article>
+      <p><a href="index.html">Back</a></p>
+
+      <p>2025</p>
+
+      <h1>Turn skincare browsing into confident checkout</h1>
+      <p>Depology is a Korean skincare DTC brand selling science-led products to international customers. I worked on the mobile commerce experience across navigation, product pages, buybox, cart, checkout, and reusable UI patterns.</p>
+      <p>The goal was to help high-intent paid-social visitors understand products faster, choose the right offer, and complete checkout with less hesitation.</p>
+      <p><strong>Impact:</strong> The redesigned funnel drove a 2x checkout conversion rate across two rollout cycles, reduced cart abandonment by 50%, cut design-to-build time by 30%, and reduced testing cycles from two weeks to 4 days.</p>
+
+      <figure>
+        <img src="assets/case_study_images_depology_system/dp1.png" alt="Depology desktop mega menu and category surfaces">
+        <figcaption>Category, concern, ingredient, and product discovery routes became the first layer of the commerce system.</figcaption>
+      </figure>
+
+      <h2>Problem statement</h2>
+      <p>Because the mobile journey did not give users enough control or clarity at key decision points, shoppers hesitated across navigation, offer selection, cart, and checkout, which weakened conversion from paid traffic.</p>
+
+      <figure>
+        <img src="assets/case_study_images_depology_system/dp3.png" alt="Heatmap diagnosis showing buybox and navigation friction">
+        <figcaption>Heatmaps and session evidence helped turn scattered friction into a focused system redesign.</figcaption>
+      </figure>
+
+      <h2>1 — Make product discovery easier to delegate to the interface</h2>
+      <p>Users arrived with different intents: some knew the product type, some knew their skin concern, some wanted bestsellers, and some were comparing offers. The old navigation exposed options, but it did not help users decide where to go next.</p>
+      <p>I redesigned the navigation around intent: product categories, skin concerns, ingredients, bestsellers, bundles, offers, and trust information. This turned the menu from a flat list into a decision aid.</p>
+      <p>From a business perspective, the goal was to protect paid acquisition efficiency. If users could find a relevant product route faster, Depology could scale traffic with less leakage before the product page.</p>
+
+      <figure>
+        <img src="assets/case_study_images_depology_system/dp4.png" alt="Strategic fix for Depology buybox and navigation">
+        <figcaption>The strategic fix connected the two main friction points: elevate the buybox conversion path and simplify navigation into clearer category decisions.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/case_study_images_depology_system/dp5.png" alt="Depology mobile hamburger menu and buybox system states">
+        <figcaption>Mobile navigation states showing first-level menu, expanded categories, concerns, ingredients, product previews, and buybox entry points.</figcaption>
+      </figure>
+
+      <h2>2 — Rebuild the buybox as the main decision module</h2>
+      <p>The buybox had to carry too many decisions without enough hierarchy: variant choice, subscription discount, one-time purchase, bundle value, free-gift logic, delivery cadence, price, and add-to-cart action.</p>
+      <p>I redesigned it as a reusable decision module. Offer hierarchy, selected states, disabled states, price visibility, incentive copy, and CTA priority were clarified so users could understand the recommended path without losing control.</p>
+      <p>From a business perspective, the buybox was the highest-leverage conversion surface. Making the offer easier to understand directly supported checkout conversion and reduced repeated redesign work for future product launches.</p>
+
+      <figure>
+        <img src="assets/case_study_images_depology_system/dp2.png" alt="Depology buybox variants and offer hierarchy">
+        <figcaption>The redesigned buybox made tiered offers, subscription incentives, free-gift logic, delivery cadence, and add-to-cart action visible in one decision module.</figcaption>
+      </figure>
+
+      <h2>3 — Carry confidence into cart and checkout</h2>
+      <p>After add-to-cart, the same confidence problem continued. Users needed to see what they had selected, what incentive applied, what would happen next, and how to recover from mistakes without restarting the journey.</p>
+      <p>I clarified cart summary, quantity control, upsell entry, discount field, delivery form, order total, loading states, error states, and sticky CTA behaviour. The point was not to push harder. It was to remove avoidable doubt.</p>
+      <p>From a business perspective, this helped reduce abandonment at the point where acquisition cost had already been spent and user intent was highest.</p>
+
+      <figure>
+        <img src="assets/case_study_images_depology_system/dp8.png" alt="Depology cart drawer and checkout form system">
+        <figcaption>Cart drawer and checkout flow carrying confidence cues beyond product selection.</figcaption>
+      </figure>
+
+      <h2>4 — Turn repeated fixes into a reusable commerce system</h2>
+      <p>The work was not only a page redesign. Navigation, buybox, product-grid, sticky CTA, cart, checkout, and offer states became reusable patterns that could support future launches.</p>
+      <p>I documented responsive behaviour, content order, state rules, implementation priorities, and QA notes for developers. The system had to preserve purchase hierarchy at both 1440px desktop and 375px mobile, not just look consistent in Figma.</p>
+      <p>From a business perspective, this reduced the cost of launching and testing new products. The team no longer had to solve the same commerce decisions from scratch each time.</p>
+
+      <figure class="full-bleed-frame">
+        <div class="depology-frame-scroll">
+          <div class="depology-frame-stage">
+            <img src="assets/case_study_images_depology_system/dp-system.png" alt="Depology commerce pattern inventory showing navigation, buybox, sticky CTA, filter, and product-grid states">
+            <p class="depology-annotation side-left" style="top: 8%; --rotate: -3deg;">Discovery became reusable.</p>
+            <p class="depology-annotation side-right" style="top: 31%; --rotate: 3deg;">The buybox became the main decision tool.</p>
+            <p class="depology-annotation side-left" style="top: 56%; --rotate: -2deg;">Cart states kept shoppers confident.</p>
+            <p class="depology-annotation side-right" style="top: 78%; --rotate: 2deg;">One system for future launches.</p>
+          </div>
+        </div>
+        <figcaption>Commerce pattern inventory covering navigation, buybox, sticky CTA, filters, product grids, and checkout states.</figcaption>
+      </figure>
+
+      <figure class="full-bleed-frame">
+        <div class="depology-frame-scroll">
+          <div class="depology-frame-stage">
+            <img src="assets/case_study_images_depology_system/breakpoint.png" alt="Depology responsive breakpoint specification for desktop and mobile product page">
+            <p class="depology-annotation side-left" style="top: 10%; --rotate: -3deg;">Desktop and mobile rules side by side.</p>
+            <p class="depology-annotation side-right" style="top: 42%; --rotate: 2deg;">Same buying logic at every size.</p>
+            <p class="depology-annotation side-left" style="top: 72%; --rotate: -2deg;">Clearer handoff for dev and QA.</p>
+          </div>
+        </div>
+        <figcaption>Responsive breakpoint specification comparing desktop and mobile product-page behaviour.</figcaption>
+      </figure>
+
+      <h2>Delivery and results</h2>
+      <p>In the rollout, the new patterns were applied across navigation, product-page decision areas, cart, and checkout. The design system also created clearer handoff rules for future product launches and campaign tests.</p>
+      <p>The redesigned funnel doubled checkout conversion across two rollout cycles, reduced cart abandonment by 50%, cut design-to-build time by 30%, and helped reduce testing cycles from two weeks to 4 days.</p>
+
+      <h2>So what?</h2>
+      <p>The project showed that conversion problems are often system problems. Users were not dropping because one screen looked wrong; they were losing confidence across a chain of small decisions.</p>
+      <p>By turning those repeated moments into shared patterns, Depology improved conversion and delivery speed at the same time. The useful lesson is simple: a design system is strongest when it captures validated product decisions, not just visual consistency.</p>
+    </article>
+  </main>
+</body>
+</html>

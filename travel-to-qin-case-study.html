@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <title>Travel to Qin Case Study | Joe Tao</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    const savedTheme = localStorage.getItem("joe-portfolio-theme");
+    document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark";
+    document.documentElement.classList.add("is-page-transitioning");
+  </script>
+  <link rel="stylesheet" href="shared/site-nav.css">
+  <link rel="stylesheet" href="shared/page-transition.css">
+  <script src="shared/site-nav.js" defer></script>
+  <script src="shared/page-transition.js" defer></script>
+  <style>
+    :root { color-scheme: light; --bg: #faf9f5; --text: #252525; --muted: #67645f; --line: #ded9ce; --accent: #245c44; --paper: #ffffff; --nav-ink: var(--text); }
+    :root[data-theme="dark"] { color-scheme: dark; --bg: #10100e; --text: #f5f0e7; --muted: #b7afa3; --line: #39362f; --accent: #9fd8ba; --paper: #181714; --nav-ink: var(--text); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: "Outfit", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; line-height: 1.72; }
+    main { width: min(100%, 980px); margin: 0 auto; padding: 48px 20px 80px; }
+    article { max-width: 760px; margin: 0 auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    h1, h2, h3 { font-family: "Outfit", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.1; letter-spacing: 0; }
+    h1 { margin: 18px 0 22px; font-size: clamp(42px, 7vw, 76px); font-weight: 500; letter-spacing: -0.01em; }
+    h2 { margin: 58px 0 16px; padding-top: 22px; border-top: 1px solid var(--line); font-size: clamp(25px, 3vw, 34px); font-weight: 500; letter-spacing: -0.005em; }
+    p { margin: 0 0 18px; }
+    article > p:first-child, article > p:nth-child(2) { color: var(--muted); font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    figure { width: min(100vw - 40px, 980px); margin: 42px 50% 52px; transform: translateX(-50%); }
+    .figure-scroll { max-height: 760px; overflow: auto; border: 1px solid var(--line); background: var(--paper); }
+    img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 2px; background: var(--paper); object-fit: contain; }
+    .figure-scroll img { border: 0; }
+    figcaption { max-width: 760px; margin: 10px auto 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    @media (max-width: 640px) { body { font-size: 17px; } main { padding: 30px 16px 56px; } h2 { margin-top: 42px; } figure { width: 100%; margin: 32px 0 40px; transform: none; } .figure-scroll { max-height: 520px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <article>
+      <p><a href="index.html">Back</a></p>
+
+      <p>2024</p>
+
+      <h1>Build trust before asking travellers to enquire</h1>
+      <p>Travel to Qin is a CITS-backed inbound travel service for international visitors planning China trips. I redesigned the digital experience across the landing page, destination content, itinerary storytelling, brand system, and CMS handoff.</p>
+      <p>The goal was to explain the trip before asking visitors to enquire.</p>
+
+      <figure>
+        <img src="assets/case_study_images_traveltoqin/hero_section_responsive.png" alt="Travel to Qin responsive hero redesign">
+        <figcaption>The responsive hero created a stronger first impression before visitors reached itinerary and enquiry details.</figcaption>
+      </figure>
+
+      <h2>Problem statement</h2>
+      <p>Because the old Shopify page behaved like checkout before explaining the trip, international visitors could not judge what was included, who supported them, or why the agency was credible enough to contact.</p>
+
+      <h2>1 — Reorder the page around trust, not checkout</h2>
+      <p>A foreign traveller considering China needs practical context before commitment: what they will see, who will guide them, what is included, how support works, and why the agency is credible.</p>
+      <p>I moved the page from a transaction-first structure to a trust sequence: destination atmosphere, itinerary structure, service explanation, proof, and enquiry clarity.</p>
+      <p>That gave the team a better enquiry surface: visitors could understand the offer before entering a sales conversation.</p>
+
+      <figure>
+        <div class="figure-scroll">
+          <img src="assets/case_study_images_traveltoqin/homepage_redesign_comparison.png" alt="Travel to Qin homepage redesign comparison">
+        </div>
+        <figcaption>The redesign comparison shows the shift from checkout logic to trip explanation.</figcaption>
+      </figure>
+
+      <h2>2 — Make itinerary content work as proof</h2>
+      <p>Beautiful imagery could create interest, but it could not carry the whole decision. Visitors needed to understand what the trip included and whether the experience matched their expectations.</p>
+      <p>I treated itinerary content as proof: destination context, route structure, daily highlights, service expectations, and next steps were made easier to scan before speaking to the team.</p>
+      <p>Clearer itinerary proof reduced the burden on sales conversations and gave campaigns a more credible destination.</p>
+
+      <figure>
+        <img src="assets/case_study_images_traveltoqin/trip_itinerary_digital_brochure.png" alt="Travel to Qin itinerary digital brochure">
+        <figcaption>The digital brochure format helps visitors understand the trip before enquiring.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/case_study_images_traveltoqin/destination_cards_ui.png" alt="Travel to Qin destination cards UI">
+        <figcaption>Destination cards break the offer into scannable choices so visitors can compare places before enquiring.</figcaption>
+      </figure>
+
+      <h2>3 — Build a brand system that supports the service</h2>
+      <p>The brand needed to feel connected to China without becoming decorative. Chinese calligraphy and landscape references gave the identity cultural grounding, while the layout system kept service information readable.</p>
+      <p>I defined visual rules for colour, typography, cards, page sections, and brochure assets so the team could keep campaigns and offline material consistent.</p>
+      <p>The brand system made the service easier to reuse across web, campaigns, and sales material without redesigning every asset from scratch.</p>
+
+      <figure>
+        <img src="assets/case_study_images_traveltoqin/brand_identity_system.png" alt="Travel to Qin brand identity system">
+        <figcaption>The identity uses Chinese visual references while staying practical for service information, campaigns, and future product surfaces.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/case_study_images_traveltoqin/brochure_print_design.png" alt="Travel to Qin brochure print design">
+        <figcaption>The print system extends the same trust sequence into offline sales material.</figcaption>
+      </figure>
+
+      <h2>Delivery and results</h2>
+      <p>The final site gave the team a clearer sales surface for international visitors: destination first, itinerary proof second, enquiry path last.</p>
+      <p>It also gave the team CMS-ready content blocks they could update as trips, campaigns, and seasonal offers changed.</p>
+
+      <figure>
+        <div class="figure-scroll">
+          <img src="assets/case_study_images_traveltoqin/full_page_redesign_comparison.png" alt="Travel to Qin full page redesign comparison">
+        </div>
+        <figcaption>The full-page comparison shows the final information order from inspiration to enquiry.</figcaption>
+      </figure>
+
+      <h2>So what?</h2>
+      <p>The project showed that travel UX is often a trust-order problem. If the page behaves like checkout before visitors understand the service, visual polish cannot fix the hesitation.</p>
+      <p>By making proof come before purchase, Travel to Qin gave international visitors a clearer way to understand the trip, compare the offer, and enquire with confidence.</p>
+    </article>
+  </main>
+</body>
+</html>
